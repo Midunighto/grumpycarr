@@ -1,0 +1,92 @@
+@use "./variables.scss" as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  background-color: $primary-color-bg;
+}
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  .main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1900px;
+    align-items: center;
+    margin: 2% auto 0;
+    .page-wrapper {
+      width: 80%;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+      align-items: center;
+      margin-top: 35px;
+      @media screen and (min-width: $bp-mobile) {
+        // width: 70%;
+        align-items: normal;
+      }
+    }
+  }
+}
+a {
+  text-decoration: none;
+}
+h1 {
+  @include main-title;
+}
+
+.submit-button {
+  margin-top: 2rem;
+  background-color: $color-card-green;
+  color: $text;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border: none;
+  padding: 10px 30px;
+  border-radius: $secondary-radius;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+  box-shadow: $box-shadow;
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.bg-default,
+.btn-default {
+  background-color: $color-card-red;
+}
+.bg-blue,
+.btn-blue {
+  background-color: $color-card-blue !important;
+}
+.bg-green,
+.btn-green {
+  background-color: $color-card-green !important;
+}
+.bg-blue,
+.btn-blue {
+  background-color: $color-card-blue !important;
+}
+.bg-yellow,
+.btn-yellow {
+  background-color: $color-card-yellow !important;
+}
+.bg-red,
+.btn-red {
+  background-color: $color-card-red !important;
+}

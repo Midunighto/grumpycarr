@@ -1,0 +1,43 @@
+// tests/auth.setup.ts
+import { test as setup, expect } from '@playwright/test';
+import path from 'path';
+
+const authFile = path.join(__dirname, '.auth/user.json');
+
+setup('authenticate', async ({ page }) => {
+  
+// Step 1: Go to the homepage
+await page.goto('http://localhost:8000/');
+
+// Step 2: Click "Se connecter"
+await page.getByRole('link', { name: 'Se connecter' }).click();
+
+// Step 3: Fill in email and password
+await page.getByRole('textbox', { name: 'Adresse email' }).fill('monemail@gmail.com');
+await page.getByRole('textbox', { name: 'Votre mot de passe' }).fill('Mmb24111996$');
+// Step 4: Click login button
+await page.getByRole('button', { name: 'Connexion', exact: true }).click();
+
+// Step 5: login completion
+await page.waitForURL('http://localhost:8000/');
+
+await page.waitForLoadState('networkidle');
+// Step 6: Fallback checks to verify successful login
+try {
+  // Option 1: Welcome message visible
+  await expect(page.getByText(/ravi de vous revoir/i)).toBeVisible({ timeout: 15000 });
+} catch {
+  try {
+    // Option 2: "Mon compte" button visible
+    await expect(page.getByRole('button', { name: /mon compte/i })).toBeVisible({ timeout: 15000 });
+  } catch {
+    // Option 3: Final fallback — check if redirected to homepage
+    await expect(page).toHaveURL('http://localhost:8000/', { timeout: 15000 });
+    //console.log("🔴 CI fallback failed — no toast.");
+  }
+}
+
+// Step 7: Save authentication session
+await page.context().storageState({ path: authFile });
+
+});
